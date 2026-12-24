@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Para el amor de mi vida</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="extras.css">
+</head>
+<body class="bloqueado">
+
+<!-- PANTALLA DE ENTRADA (activa la música) -->
+<div id="entrada">
+  <div class="collage" id="collage" aria-hidden="true"></div>
+  <div class="entrada-caja">
+    <p class="script">Para Yamira</p>
+    <p>Algo solo para ti, mi amor</p>
+    <button id="btnEntrar">Toca para comenzar</button>
+  </div>
+</div>
+
+<!-- HEADER decorativo -->
+<header class="encabezado" aria-hidden="true">
+  <span>❀</span><i></i><span>Amor mio</span><i></i><span>❀</span>
+</header>
+
+<main>
+  <!-- INTRODUCCIÓN -->
+  <section id="intro">
+    <h1 class="script">Hola, Yamira</h1>
+    <p>Hola amor, hace tiempo te queria hacer un regalo muy 
+        especial, siempre pienso en ti, cada actividad que realizo pienso en como podria hacer algo similar para ti 
+        y desde esa salida donde me dijiste que te gusto la pagina por el dia de la madre, pues quise hacerte una pero hecha por mi jsjsj 
+        ahora este sera un recorrido donde veras todos nuestros recuerdos que tuvimos juntos, cada imagen o detalle esta hecho para ti, espero
+        que lo disfrutes y te guste tanto como a mi me gustas tú.</p>
+  </section>
+
+  <!-- CARRUSEL DE FOTOS -->
+  <section id="recuerdos">
+    <h2 class="script">Nuestros recuerdos</h2>
+    <div class="carrusel" id="carruselFotos">
+      <button class="flecha izq" aria-label="Anterior">‹</button>
+      <div class="pista" id="pistaFotos"></div>
+      <button class="flecha der" aria-label="Siguiente">›</button>
+    </div>
+    <div class="puntos" id="puntosFotos"></div>
+  </section>
+
+  <!-- BÚSQUEDA DEL TESORO 1 -->
+  <section id="tesoro1">
+    <h2 class="script">La búsqueda del tesoro</h2>
+    <p class="ayuda">Mira el mapa, elige una zona, resuelve el acertijo y escribe la frase que encuentres en la notita.</p>
+    <img id="mapa" src="img/mapa.jpg" alt="Mapa del parque con las 5 zonas">
+    <div class="zonas" id="zonas"></div>
+    <div class="panel-zona" id="panelZona" hidden>
+      <h3 class="script" id="zonaTitulo"></h3>
+      <p class="acertijo" id="zonaPista"></p>
+      <div id="zonaForm" class="clave-form">
+        <input id="zonaInput" type="text" placeholder="Escribe la frase de la notita" autocomplete="off" autocapitalize="off">
+        <button id="zonaBtn">Comprobar</button>
+      </div>
+      <p class="error" id="zonaError" role="alert"></p>
+      <p class="resultado" id="zonaTexto" hidden></p>
+    </div>
+    <p class="progreso" id="progreso"></p>
+
+    <div class="final1" id="final1" hidden>
+      <button id="btnFinal1">Ver mensaje</button>
+      <div id="mensaje1" hidden>
+        <p id="mensaje1Texto"></p>
+        <div class="difuminado">
+          <p id="mensajeBloqueado"></p>
+        </div>
+        <button id="btnDesbloquear" disabled>Desbloquear</button>
+        <p class="ayuda" id="avisoDesbloqueo">Se habilitará cuando completes la otra búsqueda.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BÚSQUEDA DEL TESORO 2 -->
+  <section id="tesoro2">
+    <h2 class="script">Los regalos</h2>
+    <p class="ayuda">Cada regalo esconde un código. Toca uno y escribe los números que encuentres.</p>
+    <div class="regalos" id="regalos"></div>
+    <div class="panel-zona" id="panelRegalo" hidden>
+      <h3 class="script" id="regaloTitulo"></h3>
+      <div id="regaloForm" class="clave-form">
+        <input id="regaloInput" type="text" inputmode="numeric" placeholder="Código del regalo" autocomplete="off">
+        <button id="regaloBtn">Comprobar</button>
+      </div>
+      <p class="error" id="regaloError" role="alert"></p>
+      <p class="resultado" id="regaloTexto" hidden></p>
+    </div>
+    <p class="progreso" id="progreso2"></p>
+    <p class="resultado" id="final2" hidden></p>
+  </section>
+
+  <!-- AUDIOS -->
+  <section id="audios">
+    <h2 class="script">Para escuchar</h2>
+    <p class="ayuda">Cada cancion o audio es algo muy especial para ti.</p>
+    <div class="carrusel">
+      <button class="flecha izq" id="audIzq" aria-label="Anterior">‹</button>
+      <div class="pista" id="pistaAudios"></div>
+      <button class="flecha der" id="audDer" aria-label="Siguiente">›</button>
+    </div>
+    <div class="puntos" id="puntosAudios"></div>
+  </section>
+
+  <!-- TARJETAS MOTIVACIONALES -->
+  <section id="mensajes">
+    <h2 class="script">Para cuando lo necesites</h2>
+    <p class="ayuda">Cada tarjeta es una motivacion para cuando mas lo necesites.</p>
+    <div class="mazo" id="mazo"></div>
+  </section>
+
+  <footer class="pie script">Con cariño, para ti ♡</footer>
+</main>
+
+<!-- CONTROL DE MÚSICA -->
+<div id="musica" hidden>
+  <button id="btnPlay" aria-label="Pausar o reanudar">♪</button>
+  <input id="volumen" type="range" min="0" max="1" step="0.05" value="0.5" aria-label="Volumen">
+  <span id="tituloCancion"></span>
+</div>
+
+<script src="script.js"></script>
+<script src="extras.js"></script>
+</body>
+</html>

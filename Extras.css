@@ -1,0 +1,73 @@
+/* =====================================================================
+   EXTRAS (va junto a extras.js). Incluye también los estilos de la
+   versión anterior, por si no los tenías: no pasa nada si se repiten.
+   ===================================================================== */
+
+[hidden]{display:none!important}
+
+/* Notita de papel al completar una zona o regalo */
+.panel-zona .resultado{position:relative;margin-top:1rem;padding:1.4rem 1.2rem 1.2rem;background:#fff7e8;color:var(--texto);font-style:italic;font-size:1.25rem;border-radius:6px;box-shadow:0 6px 16px rgba(185,121,138,.25);transform:rotate(-1.2deg);animation:notaEntra .7s cubic-bezier(.2,.9,.3,1.2)}
+.panel-zona .resultado::before{content:"♡";position:absolute;top:-.9rem;left:50%;transform:translateX(-50%);width:2rem;height:2rem;line-height:2rem;text-align:center;border-radius:50%;background:var(--rosa-fuerte);color:#fff;font-style:normal}
+@keyframes notaEntra{from{opacity:0;transform:translateY(-14px) rotate(-6deg) scale(.9)}to{opacity:1;transform:rotate(-1.2deg)}}
+
+/* Corazones al acertar */
+.chispa{position:fixed;z-index:90;pointer-events:none;color:var(--rosa-fuerte);animation:vuela 1.3s ease-out forwards}
+@keyframes vuela{0%{opacity:0;transform:translate(0,0) scale(.4)}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.2) rotate(40deg)}}
+
+/* Pétalos de fondo */
+.petalos{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.petalos span{position:absolute;top:-8vh;color:var(--rosa-fuerte);opacity:.4;animation:petalo linear infinite}
+@keyframes petalo{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(40px,55vh) rotate(180deg)}100%{transform:translate(-20px,112vh) rotate(360deg)}}
+main,.encabezado,.pie{position:relative;z-index:1}
+
+/* Aparición suave de secciones */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* Contador de tiempo juntos */
+.contador{margin:2rem auto 0;max-width:540px}
+.contador-titulo{font-family:'Pinyon Script',cursive;font-size:2rem;color:var(--malva);margin-bottom:.6rem}
+.contador-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
+.contador-caja{background:#fff;border-radius:14px;padding:.7rem .3rem;box-shadow:var(--sombra)}
+.contador-caja b{display:block;font-size:1.9rem;line-height:1.1;font-weight:600;color:var(--malva);font-variant-numeric:tabular-nums}
+.contador-caja span{font-size:.85rem;text-transform:uppercase;letter-spacing:.08em}
+@media (min-width:560px){.contador-grid{grid-template-columns:repeat(6,1fr)}}
+
+/* Texto que se escribe solo */
+#intro p.escribiendo::after{content:"|";margin-left:2px;color:var(--rosa-fuerte);animation:parpadeo .8s steps(1) infinite}
+@keyframes parpadeo{50%{opacity:0}}
+
+/* Mapa con puntos */
+.mapa-wrap{position:relative}
+.punto{position:absolute;width:2.2rem;height:2.2rem;margin:-1.1rem 0 0 -1.1rem;padding:0;border-radius:50%;background:var(--rosa-fuerte);color:#fff;font-size:1.05rem;border:2px solid #fff;animation:latido 2s infinite;transition:background .6s,transform .3s}
+.punto.activo{transform:scale(1.25)}
+.punto.hecho{background:#6fbf7a;animation:brillo 2.4s ease-in-out infinite}
+@keyframes latido{0%{box-shadow:0 0 0 0 rgba(232,165,181,.8)}70%,100%{box-shadow:0 0 0 14px rgba(232,165,181,0)}}
+@keyframes brillo{0%,100%{box-shadow:0 0 6px 2px rgba(111,191,122,.6)}50%{box-shadow:0 0 16px 6px rgba(111,191,122,.95)}}
+
+/* Carta animada */
+#carta{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:1rem;background:rgba(107,67,80,.6);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);animation:cartaFondo .5s ease-out}
+@keyframes cartaFondo{from{opacity:0}to{opacity:1}}
+.carta-escena{display:flex;flex-direction:column;align-items:center;gap:1.2rem;width:100%}
+.sobre{position:relative;width:min(86vw,340px);height:min(56vw,226px);background:#e8a5b5;border-radius:6px;cursor:pointer;box-shadow:0 14px 36px rgba(0,0,0,.28);animation:flota 3s ease-in-out infinite}
+@keyframes flota{50%{transform:translateY(-8px)}}
+.sobre-papel{position:absolute;left:8%;right:8%;top:8%;bottom:8%;z-index:1;background:#fffaf0;border-radius:4px;box-shadow:0 2px 6px rgba(0,0,0,.12);transition:transform .9s ease .5s}
+.sobre-frente{position:absolute;inset:0;z-index:2;background:#f4c9d3;border-radius:6px;clip-path:polygon(0 0,50% 54%,100% 0,100% 100%,0 100%)}
+.sobre-solapa{position:absolute;left:0;top:0;width:100%;height:56%;z-index:3;background:#efb5c3;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s ease,z-index 0s .4s}
+.sello{position:absolute;left:50%;top:54%;width:2.6rem;height:2.6rem;margin:-1.3rem 0 0 -1.3rem;z-index:4;display:grid;place-items:center;border-radius:50%;background:#c96a82;color:#fff;font-size:1.3rem;transition:opacity .4s}
+#carta.abierto .sobre{animation:none}
+#carta.abierto .sobre-solapa{transform:perspective(700px) rotateX(180deg);z-index:0}
+#carta.abierto .sobre-papel{transform:translateY(-58%)}
+#carta.abierto .sello{opacity:0}
+#carta.abierto .carta-aviso{visibility:hidden}
+#carta.leyendo .sobre,#carta.leyendo .carta-aviso{display:none}
+.carta-aviso{color:#fff;font-size:1.2rem;font-style:italic}
+.hoja{width:min(92vw,520px);max-height:76vh;overflow:auto;padding:1.8rem 1.5rem;text-align:center;background:#fffaf0;border-radius:8px;box-shadow:0 18px 44px rgba(0,0,0,.3);animation:hojaEntra .9s cubic-bezier(.2,.9,.3,1.1)}
+.hoja h3{font-size:2.5rem}
+.hoja-texto{margin:1rem 0;text-align:left;white-space:pre-line;line-height:1.8}
+.firma{text-align:right;font-size:1.9rem;color:var(--malva)}
+@keyframes hojaEntra{from{opacity:0;transform:translateY(60px) scale(.85)}to{opacity:1;transform:none}}
+.carta-cerrar,.btn-carta{padding:.6rem 1.6rem;border-radius:99px;background:#fff;color:var(--malva);font-size:1.05rem;box-shadow:var(--sombra)}
+.btn-carta{display:block;margin:1rem auto 0;background:var(--rosa-fuerte);color:#fff}
+
+@media (prefers-reduced-motion:reduce){.petalos{display:none}.reveal{opacity:1;transform:none}.punto,.sobre{animation:none}}
