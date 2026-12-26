@@ -266,7 +266,7 @@ actualizar2();
 const AUDIOS = [
   { titulo: "Amor mio", tipo: "Cada letra de esta cancion me representa, me encantas.", src: "audios/Amormio.mp3" },
   { titulo: "Estoy orgulloso de ti", tipo: "Un mensaje mío",      src: "audios/audio2.m4a" },
-  { titulo: "Coming up roses", tipo: "Tell me your fers", src: "audios/cominguproses.mp3" },
+  { titulo: "Coming up roses", tipo: "Tell me your fers", src: "audios/Cominguproses.mp3" },
   { titulo: "Feliz Navidadd ", tipo: "Un mensaje especial para ti",      src: "audios/audio4.m4a" },
   { titulo: "Last Christmas", tipo: "Como me gusta esta cancion y recordar como la escuchaba a tu lado", src: "audios/lastchristmas.mp3" }
 ];
